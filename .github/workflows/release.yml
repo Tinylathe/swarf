@@ -1,19 +1,27 @@
-# Push a tag such as v1.0.0 to test, build and publish Swarf.exe.
+# Tests, builds and publishes Swarf.exe. Press "Run workflow" on the Actions page, or push a tag such as v1.0.0.
 name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   release:
+    if: github.ref_type == 'tag' || github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - name: The tag must match the version in Cargo.toml
+      - name: Take the version from Cargo.toml
         shell: bash
-        run: tr -d '\r' < Cargo.toml | grep -qx "version = \"${GITHUB_REF_NAME#v}\""
+        run: |
+          tag="v$(tr -d '\r' < Cargo.toml | sed -n 's/^version = "\(.*\)"$/\1/p' | head -n 1)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but Cargo.toml says $tag."
+            exit 1
+          fi
+          echo "TAG=$tag" | tee -a "$GITHUB_ENV"
       - run: cargo test --release --locked -- --include-ignored
       - run: cargo build --release --locked
       - name: Publish
@@ -30,4 +38,4 @@ jobs:
             echo
             echo "SHA-256: \`$(cut -d' ' -f1 Swarf.exe.sha256)\`"
           } > ../notes.md
-          gh release create "$GITHUB_REF_NAME" Swarf.exe Swarf.exe.sha256 --title "Swarf ${GITHUB_REF_NAME#v}" --notes-file ../notes.md
+          gh release create "$TAG" Swarf.exe Swarf.exe.sha256 --target "$GITHUB_SHA" --title "Swarf ${TAG#v}" --notes-file ../notes.md
