@@ -1,0 +1,33 @@
+# Push a tag such as v1.0.0 to test, build and publish Swarf.exe.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag must match the version in Cargo.toml
+        shell: bash
+        run: tr -d '\r' < Cargo.toml | grep -qx "version = \"${GITHUB_REF_NAME#v}\""
+      - run: cargo test --release --locked -- --include-ignored
+      - run: cargo build --release --locked
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cp target/release/Swarf.exe out/ && cd out
+          sha256sum Swarf.exe | tee Swarf.exe.sha256
+          {
+            echo "Download **Swarf.exe** and open it. There is nothing to install."
+            echo
+            echo "Windows may say it does not know this app, because it is not signed. If you downloaded it from this page, choose *More info*, then *Run anyway*."
+            echo
+            echo "SHA-256: \`$(cut -d' ' -f1 Swarf.exe.sha256)\`"
+          } > ../notes.md
+          gh release create "$GITHUB_REF_NAME" Swarf.exe Swarf.exe.sha256 --title "Swarf ${GITHUB_REF_NAME#v}" --notes-file ../notes.md
