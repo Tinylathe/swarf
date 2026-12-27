@@ -118,6 +118,19 @@ fn duplicates_are_exact() {
 }
 
 #[test]
+fn a_drive_in_quotes_is_still_the_drive() {
+    let named = |given: &str| scan::from_argument(given.as_ref()).display().to_string();
+    // Swarf.exe "D:\"
+    assert_eq!(named("D:\""), "D:\\");
+    assert_eq!(named("D:"), "D:\\");
+    assert_eq!(named("D:\\"), "D:\\");
+    // Swarf.exe "D:\My films\"
+    assert_eq!(named("D:\\My films\""), "D:\\My films");
+    assert_eq!(named("D:\\My films"), "D:\\My films");
+    assert_eq!(named("."), ".");
+}
+
+#[test]
 fn stopping_ends_quickly_and_a_missing_folder_is_an_error() {
     let t = Temp::new("stop");
     t.write("x", b"x");

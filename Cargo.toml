@@ -1,6 +1,6 @@
 [package]
 name = "swarf"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 license = "MIT"
 description = "A small Windows disk space analyzer that shows your files as squares."

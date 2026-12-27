@@ -34,8 +34,11 @@ jobs:
           {
             echo "Download **Swarf.exe** and open it. There is nothing to install."
             echo
-            echo "Windows may say it does not know this app, because it is not signed. If you downloaded it from this page, choose *More info*, then *Run anyway*."
+            echo "Windows may say it does not know this app, because it is not signed. If you downloaded it from this page or from our site, choose *More info*, then *Run anyway*."
             echo
             echo "SHA-256: \`$(cut -d' ' -f1 Swarf.exe.sha256)\`"
+            echo
+            echo "What changed:"
+            tr -d '\r' < ../CHANGELOG.md | awk '/^## /{n++; next} n==1'
           } > ../notes.md
           gh release create "$TAG" Swarf.exe Swarf.exe.sha256 --target "$GITHUB_SHA" --title "Swarf ${TAG#v}" --notes-file ../notes.md

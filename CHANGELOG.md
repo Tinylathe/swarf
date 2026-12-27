@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Starting Swarf with a drive in quotes works: `Swarf.exe "D:\"`
+- The studio behind Swarf is now called Analemma. It was Tinylathe
+- Tested on Windows 11
+
 ## 1.0.0
 
 First release.

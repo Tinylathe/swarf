@@ -1,6 +1,7 @@
 //! Reads folders with several threads and fills the tree while the window already shows it.
 
 use crate::tree::{CLOUD, DIR, Entry, Id, ROOT, SHORTCUT, SYSTEM, Tree};
+use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 use std::sync::{Arc, Condvar, Mutex, RwLock};
@@ -139,6 +140,15 @@ impl Shared {
             if more == 1 { self.wake.notify_one() } else { self.wake.notify_all() }
         }
     }
+}
+
+/// The folder Swarf was started with. Windows hands `"D:\"` over as `D:"`, because `\"` stands for a quote mark.
+/// No path holds a quote mark, so the path ends there. And `D:` alone would mean the folder last used on that
+/// drive, when the person means the drive.
+pub fn from_argument(given: &OsStr) -> PathBuf {
+    let Some(text) = given.to_str() else { return given.into() };
+    let text = text.split('"').next().unwrap_or(text);
+    if text.len() == 2 && text.ends_with(':') { format!("{text}\\").into() } else { text.into() }
 }
 
 /// Days since 1970, kept inside 16 bits (until the year 2149).

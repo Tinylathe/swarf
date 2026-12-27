@@ -38,7 +38,7 @@ impl Rect {
     }
 }
 
-/// The text styles. The serif is Tinylathe's own; the rest is the font Windows itself uses.
+/// The text styles. The serif comes with Swarf; the rest is the font Windows itself uses.
 #[derive(Clone, Copy)]
 pub enum Font {
     Headline,

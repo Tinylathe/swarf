@@ -202,7 +202,7 @@ pub fn run() {
         let mut app = App::new(window, gfx);
         app.colour_title();
         if let Some(path) = std::env::args_os().nth(1) {
-            app.start(Path::new(&path));
+            app.start(&scan::from_argument(&path));
         }
         APP.set(Some(app));
         _ = ShowWindow(window, SW_SHOWDEFAULT);

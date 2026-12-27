@@ -186,7 +186,7 @@ impl App {
         let r = Rect::new(x, y, self.button_width(label) + 16.0, 44.0);
         self.button(r, label, Look::Lime, false, Action::PickFolder);
         self.gfx.text(&hint, Font::Body, Rect::new(r.right() + 16.0, y, width - r.w - 16.0, 44.0), t.soft, Align::Left);
-        let version = concat!("Swarf ", env!("CARGO_PKG_VERSION"), ", free and open source, by Tinylathe");
+        let version = concat!("Swarf ", env!("CARGO_PKG_VERSION"), ", free and open source, by Analemma");
         self.gfx.text(version, Font::Small, Rect::new(x, h - 40.0, width, 20.0), t.soft, Align::Left);
     }
 
@@ -587,7 +587,7 @@ impl App {
                 let b = Rect::new(r.x, y + 13.0, 18.0, 18.0);
                 if on {
                     self.gfx.round(b, 3.0, LIME);
-                    // A tick made of squares, like every sign of Tinylathe.
+                    // A tick made of squares, like the sign of Swarf.
                     for (i, k) in [(2, 8), (4, 10), (6, 12), (8, 10), (10, 8), (12, 6)] {
                         self.gfx.fill(Rect::new(b.x + i as f32 + 1.0, b.y + k as f32 - 1.0, 3.0, 3.0), INK);
                     }

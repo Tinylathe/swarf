@@ -26,10 +26,10 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Tinylathe"
+      VALUE "CompanyName", "Analemma"
       VALUE "FileDescription", "Swarf"
       VALUE "FileVersion", "{version}"
-      VALUE "LegalCopyright", "Tinylathe, MIT licence"
+      VALUE "LegalCopyright", "Analemma, MIT licence"
       VALUE "OriginalFilename", "Swarf.exe"
       VALUE "ProductName", "Swarf"
       VALUE "ProductVersion", "{version}"

@@ -4,18 +4,18 @@
 
 ![Swarf showing a drive as squares, coloured by type](docs/map.png)
 
-One small file, nothing to install. No account, no ads, no AI, no internet connection. Free and open source, by [Tinylathe](https://tinylathe.pages.dev/).
+One small file, nothing to install. No account, no ads, no AI, no internet connection. Free and open source, by [Analemma](https://tinylathe.pages.dev/).
 
 *Swarf* is the pile of chips a lathe leaves behind.
 
 ## Get it
 
 1. Download **Swarf.exe** from the [latest release](https://github.com/Tinylathe/swarf/releases/latest).
-2. Open it. To remove it later, delete the file: Swarf keeps no settings and leaves nothing behind.
+2. Open it. To remove it later, delete the file: Swarf keeps no settings and leaves no files of its own.
 
-It needs Windows 10 or 11, 64-bit. So far it has been tested on Windows Server 2025, a close relative of Windows 11, and not yet on Windows 10.
+It needs Windows 10 or 11, 64-bit. It has been tested on Windows 11 and Windows Server 2025, and not yet on Windows 10.
 
-Windows may show a blue "Windows protected your PC" warning, because the program is not signed (a certificate costs money). Choose *More info*, then *Run anyway*, only if you downloaded it from this page. Each release also lists the SHA-256 of the file, which you can compare with `Get-FileHash Swarf.exe` in PowerShell.
+Windows may show a blue "Windows protected your PC" warning, because the program is not signed (a certificate costs money). Choose *More info*, then *Run anyway*, only if you downloaded it from this page or from [our site](https://tinylathe.pages.dev/swarf/). Each release also lists the SHA-256 of the file, which you can compare with `Get-FileHash Swarf.exe` in PowerShell.
 
 ## What it does
 
@@ -61,7 +61,11 @@ Swarf uses all processor cores and asks Windows for whole folders at a time.
 | --- | --- | --- |
 | The Windows folder, 170,000 files, read before | 1.3 to 1.8 s | 4.7 to 6.4 s |
 
-The first time, the disk decides. The slow cloud disk of our test machine needed about a minute for the same folder; we have not timed other disks yet. Swarf is one file of 0.6 MB. It used 38 MB of memory at the start and up to 68 MB in the first 15 seconds of reading a system drive. A drive with 1.2 million files needs about 90 MB more.
+The first time, the disk decides: the slow cloud disk of that machine needed about a minute for the same folder.
+
+A whole system drive on a laptop in daily use (Windows 11, Core i7-1365U, NVMe SSD) took 1 minute 43 seconds: 3.7 million files, 629 GB. You see the map grow while Swarf reads.
+
+Swarf is one file of 0.6 MB. It uses 38 MB of memory at the start. With those 3.7 million files it used up to 622 MB while reading, and 380 MB after that.
 
 ## Good to know
 
@@ -73,7 +77,7 @@ The first time, the disk decides. The slow cloud disk of our test machine needed
 
 ## Privacy
 
-Swarf reads names, sizes and dates. It reads the contents of files only when you press *Find copies*. It makes no network connections and writes nothing to the disk.
+Swarf reads names, sizes and dates. It reads the contents of files only when you press *Find copies*. It makes no network connections and writes no files. Windows itself remembers the name of every program you open, and may keep a small graphics cache for it.
 
 ## Build it yourself
 
